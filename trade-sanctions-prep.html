@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>International Trade & Sanctions · Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EBDD;--bg2:#FBF7EF;--bg3:#EBDFF3;--bg4:#D9C9E8;--dark:#1B1233;--mid:#6F5F94;--acc:#C9993A;--red:#6B2FA0;--green:#3f7d5a;--gold:#C9993A;--white:#F9F4EA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg3)}
+::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}
+.nav{background:var(--dark);padding:0 16px;display:flex;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 16px rgba(37,38,31,.2);overflow-x:auto;gap:0}
+.nav-logo{font-family:"Playfair Display",serif;font-size:16px;color:var(--bg);font-weight:900;padding:15px 0;margin-right:14px;white-space:nowrap;flex-shrink:0;letter-spacing:.5px}
+.nav-logo span{color:var(--acc)}
+.nav-tab{padding:16px 10px;font-size:10px;font-weight:700;color:var(--mid);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.nav-tab:hover{color:var(--bg)}
+.nav-tab.active{color:var(--acc);border-bottom-color:var(--acc)}
+.page{display:none;padding:22px 18px;max-width:1100px;margin:0 auto;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-family:"Playfair Display",serif;font-size:26px;color:var(--dark);margin-bottom:4px;font-weight:900}
+.section-sub{color:var(--mid);font-size:12px;margin-bottom:20px}
+.card{background:var(--white);border-radius:14px;padding:18px;border:1px solid rgba(140,134,105,.15);box-shadow:0 1px 6px rgba(37,38,31,.06)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px}
+.unit-title{font-family:"Playfair Display",serif;font-size:17px;color:var(--red);margin:20px 0 10px;font-weight:700;display:flex;align-items:center;gap:7px}
+.banner{background:var(--dark);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.banner h2{font-family:"Playfair Display",serif;font-size:20px;font-weight:900;margin-bottom:2px;color:var(--bg)}
+.banner p{opacity:.65;font-size:12px;color:var(--acc)}
+.xp-wrap{background:var(--bg4);border-radius:99px;height:7px;overflow:hidden;margin-top:5px}
+.xp-bar{background:linear-gradient(90deg,var(--acc),var(--red));height:100%;border-radius:99px;transition:width .6s}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--white);border-radius:11px;padding:14px;text-align:center;border:1px solid rgba(140,134,105,.15)}
+.stat-num{font-family:"Playfair Display",serif;font-size:28px;color:var(--red);font-weight:900}
+.stat-label{font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+/* VOCAB CARDS */
+.vc{background:var(--white);border-radius:11px;padding:13px;border:2px solid transparent;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;box-shadow:0 1px 4px rgba(37,38,31,.06)}
+.vc:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 4px 14px rgba(140,134,105,.2)}
+.vc.flipped{border-color:var(--red)}
+.vc-eng{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:2px;margin-top:14px}
+.vc-phon{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--mid)}
+.vc-trans{font-size:11px;color:var(--red);font-weight:600;display:none;margin-top:4px}
+.vc-ex{font-size:10px;font-style:italic;color:var(--mid);display:none;margin-top:5px;padding-top:5px;border-top:1px solid var(--bg3);line-height:1.5}
+.vc.flipped .vc-trans,.vc.flipped .vc-ex{display:block}
+.vc-hint{font-size:9px;color:var(--mid);margin-top:4px;opacity:.6}.vc.flipped .vc-hint{display:none}
+.badge-sec{font-size:8px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;position:absolute;top:8px;left:8px;background:rgba(191,143,101,.1);padding:1px 5px;border-radius:99px}
+.badge-flip{font-size:9px;color:var(--green);position:absolute;top:8px;right:8px;display:none}
+.vc.flipped .badge-flip{display:block}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:"DM Sans",sans-serif}
+.btn-primary{background:var(--dark);color:var(--bg)}
+.btn-primary:hover{background:#3a3b34;transform:translateY(-1px);box-shadow:0 3px 10px rgba(37,38,31,.2)}
+.btn-outline{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn-outline:hover{background:var(--red);color:white}
+.btn-ghost{background:var(--bg3);color:var(--dark)}.btn-ghost:hover{background:var(--bg4)}
+.btn-green{background:var(--green);color:white}
+.btn-accent{background:var(--acc);color:white}
+/* FILTERS */
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ft{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:600;cursor:pointer;border:2px solid var(--bg3);background:transparent;color:var(--mid);transition:all .2s}
+.ft.active,.ft:hover{background:var(--dark);border-color:var(--dark);color:var(--bg)}
+/* GAMES */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:22px}
+.gt{background:var(--white);border-radius:11px;padding:15px;cursor:pointer;transition:all .2s;border:2px solid transparent;text-align:center;box-shadow:0 1px 4px rgba(37,38,31,.06)}
+.gt:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 4px 14px rgba(140,134,105,.2)}
+.gt-icon{font-size:26px;margin-bottom:5px}
+.gt-name{font-weight:700;color:var(--dark);font-size:12px;margin-bottom:2px}
+.gt-desc{font-size:10px;color:var(--mid)}
+.gt-xp{font-size:10px;color:var(--red);font-weight:700;margin-top:4px}
+.game-card{background:var(--white);border-radius:14px;padding:24px;text-align:center;max-width:580px;margin:0 auto;border:1px solid rgba(140,134,105,.15);box-shadow:0 2px 12px rgba(37,38,31,.08)}
+.game-word{font-family:"Playfair Display",serif;font-size:26px;color:var(--dark);font-weight:900;margin:12px 0;line-height:1.2}
+.game-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.go{padding:10px 12px;border-radius:8px;border:2px solid var(--bg3);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;background:var(--bg2);color:var(--dark);text-align:left}
+.go:hover{border-color:var(--acc);background:var(--bg3)}
+.go.correct{background:var(--green);border-color:var(--green);color:white}
+.go.wrong{background:var(--red);border-color:var(--red);color:white}
+.gpbar{background:var(--bg3);border-radius:99px;height:5px;margin-bottom:12px;overflow:hidden}
+.gpfill{background:linear-gradient(90deg,var(--acc),var(--red));height:100%;border-radius:99px;transition:width .4s}
+.g-score{font-size:14px;font-weight:700;color:var(--red)}
+/* INPUT */
+.exam-inp{width:100%;padding:10px 13px;border:2px solid var(--bg3);border-radius:8px;font-size:13px;font-family:"DM Sans",sans-serif;outline:none;transition:border-color .2s;background:var(--bg2);color:var(--dark)}
+.exam-inp:focus{border-color:var(--acc)}
+.r-ok{color:var(--green);font-weight:700}
+.r-no{color:var(--red);font-weight:700}
+/* LEVELS */
+.lv-badge{display:inline-flex;align-items:center;gap:5px;background:var(--dark);color:var(--acc);padding:4px 11px;border-radius:99px;font-weight:700;font-size:11px}
+.achieve{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ach{background:var(--bg3);border-radius:8px;padding:5px 10px;font-size:10px;font-weight:600;color:var(--mid)}
+.ach.earned{background:var(--dark);color:var(--acc)}
+/* CONSTRUCTIONS */
+.con-card{background:var(--white);border-radius:12px;margin-bottom:10px;border:1px solid rgba(140,134,105,.15);overflow:hidden}
+.con-head{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.con-head:hover{background:var(--bg3)}
+.con-kw{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:var(--red)}
+.con-ru{font-size:11px;color:var(--mid);margin-top:1px}
+.con-body{padding:14px 16px;display:none;border-top:1px solid var(--bg3)}
+.con-body.open{display:block}
+.con-explain{font-size:12px;color:var(--dark);line-height:1.7;margin-bottom:12px;background:var(--bg);padding:10px;border-radius:7px;border-left:3px solid var(--acc)}
+.con-ex{display:flex;gap:12px;margin-bottom:7px;padding:8px 10px;background:var(--bg);border-radius:7px;flex-wrap:wrap}
+.con-en{flex:1;font-size:11px;font-style:italic;color:var(--dark)}
+.con-ru2{flex:1;font-size:11px;color:var(--mid)}
+.con-btn{background:var(--bg3);border:1px solid var(--acc);color:var(--dark);padding:5px 11px;border-radius:7px;font-size:10px;cursor:pointer;font-weight:700;transition:all .2s;font-family:"DM Sans",sans-serif}
+.con-btn:hover{background:var(--dark);color:var(--acc)}
+/* BC */
+.bc-card{background:var(--white);border-radius:14px;padding:20px;border:1px solid rgba(140,134,105,.15);margin-bottom:14px;box-shadow:0 1px 6px rgba(37,38,31,.05)}
+.bc-letter{background:var(--bg);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 8px 8px 0;font-size:12px;line-height:2;color:var(--dark);margin:10px 0}
+.bc-row{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 10px;border-radius:7px;background:var(--bg);margin-bottom:5px;gap:10px;flex-wrap:wrap;border-left:2px solid var(--bg4)}
+.bc-ru{font-weight:600;color:var(--dark);font-size:11px;flex:1}
+.bc-en{font-size:11px;color:var(--red);font-style:italic;flex:1;display:none}
+.bc-row.show .bc-en{display:block}
+.cliche{display:inline-block;background:rgba(140,71,46,.08);border:1px solid rgba(140,71,46,.3);color:var(--red);padding:3px 8px;border-radius:5px;font-size:10px;margin:2px;cursor:pointer;transition:all .2s}
+.cliche:hover{background:var(--red);color:white}
+/* RECALL */
+.recall-card{background:var(--dark);border-radius:18px;padding:36px 24px;text-align:center;color:var(--bg);min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;transition:transform .3s}
+.recall-word{font-family:"Playfair Display",serif;font-size:34px;font-weight:900;margin-bottom:9px}
+.recall-hint{font-size:10px;opacity:.4;letter-spacing:1px;text-transform:uppercase}
+/* EXAM */
+.exam-header{background:var(--dark);border-radius:14px;padding:20px;color:var(--bg);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* POPUP */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);background:var(--white);border-radius:18px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(37,38,31,.25);z-index:200;opacity:0;pointer-events:none;transition:all .3s;border:1px solid rgba(140,134,105,.2)}
+.popup.show{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.povl{position:fixed;inset:0;background:rgba(37,38,31,.35);z-index:190;opacity:0;pointer-events:none;transition:opacity .3s}
+.povl.show{opacity:1;pointer-events:all}
+.must-sec{background:var(--bg3);border-radius:12px;padding:14px;border:1px solid rgba(140,134,105,.2);margin-bottom:14px}
+@media(max-width:700px){.game-word{font-size:20px}.section-title{font-size:18px}.game-opts{grid-template-columns:1fr}}
+
+body{background:radial-gradient(ellipse at 50% -10%,#35206a 0%,#170e30 55%,#0d0719 100%) fixed;color:var(--dark)}
+.nav{background:#0d0719;border-bottom:1px solid rgba(201,153,58,.4)}
+.nav-tab{color:#9d8bc7}
+.section-title{background:linear-gradient(90deg,#F6DE9A,#C9993A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{color:#BBA9E3}
+.banner,.exam-header{background:linear-gradient(135deg,#2e1a62,#150d2b);border:1px solid rgba(201,153,58,.45)}
+.banner h2{color:#F6DE9A}
+.card,.stat,.vc,.gt,.game-card,.con-card{background:var(--white);border-color:rgba(201,153,58,.3)}
+.ft{color:#CDBDF0;border-color:#4d3a80}.ft.active,.ft:hover{background:#C9993A;border-color:#C9993A;color:#1B1233}
+.must-sec{background:#EBDFF3}
+.recall-card{border:1px solid rgba(201,153,58,.55);color:#F6DE9A}
+#rScore{color:#CDBDF0!important}
+#examArea>div[style*="padding:28px"]{background:var(--white);border-radius:14px;max-width:560px;margin:0 auto}
+.vc-ex{display:none}
+.sr{padding:10px 14px;margin-bottom:6px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.sr b{color:var(--dark);font-size:13px;flex:1;min-width:150px}.sr span{color:var(--red);font-size:12px;font-weight:600;flex:2;min-width:180px}
+.sr i{display:block;width:100%;font-size:10px;color:var(--mid)}
+</style>
+</head>
+<body>
+<div class="povl" id="povl" onclick="closePopup()"></div>
+<div class="popup" id="popup"><div id="popupContent"></div></div>
+<nav class="nav">
+  <div class="nav-logo">✦ <span>TRADE</span> PREP</div>
+  <div class="nav-tab active" onclick="showPage('dash')">🏠 Главная</div>
+  <div class="nav-tab" onclick="showPage('u1')">🌍 Section 1</div>
+  <div class="nav-tab" onclick="showPage('u2')">🤝 Section 2</div>
+  <div class="nav-tab" onclick="showPage('u3')">⚖️ Section 3</div>
+  <div class="nav-tab" onclick="showPage('search')">🔎 Словарь</div>
+  <div class="nav-tab" onclick="showPage('tips')">💡 Ловушки</div>
+  <div class="nav-tab" onclick="showPage('games')">🎮 Игры</div>
+  <div class="nav-tab" onclick="showPage('recall')">🧠 Recall</div>
+  <div class="nav-tab" onclick="showPage('exam')">📝 Экзамен</div>
+</nav>
+<div class="page active" id="page-dash">
+  <div class="section-title">Добро пожаловать ✦</div>
+  <div class="section-sub">Business English · 3 курс · Срез · 110 слов в 3 секциях</div>
+  <div class="banner">
+    <div style="font-size:36px">🌐</div>
+    <div><h2>Trade &amp; Sanctions Prep</h2><p>Торговля · Свободная торговля · Санкции · Игры · Recall · Экзамен</p></div>
+    <button class="btn btn-accent" onclick="showPage('games')" style="margin-left:auto">Играть →</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="sW">0</div><div class="stat-label">Открыто</div></div>
+    <div class="stat"><div class="stat-num" id="sXP">0</div><div class="stat-label">XP</div></div>
+    <div class="stat"><div class="stat-num" id="sG">0</div><div class="stat-label">Игр</div></div>
+    <div class="stat"><div class="stat-num" id="sL">1</div><div class="stat-label">Серия дней</div></div>
+    <div class="stat"><div class="stat-num" id="sWk">0</div><div class="stat-label">Слабых слов</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap">
+      <div style="font-size:34px">🏆</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+          <div class="lv-badge">⭐ <span id="lvN">1</span></div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:var(--red)" id="lvName">Newcomer</div>
+        </div>
+        <div style="font-size:10px;color:var(--mid);margin-bottom:4px"><span id="xpCur">0</span> / <span id="xpNx">200</span> XP</div>
+        <div class="xp-wrap"><div class="xp-bar" id="xpFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="achieve">
+      <div class="ach earned" id="b-start">🎯 Начало</div>
+      <div class="ach" id="b-10">📚 10 слов</div>
+      <div class="ach" id="b-50">🔥 30 слов</div>
+      <div class="ach" id="b-100">💎 60 слов</div>
+      <div class="ach" id="b-200">🌟 Все слова</div>
+      <div class="ach" id="b-game">🎮 Первая игра</div>
+      <div class="ach" id="b-exam">📝 Экзамен</div>
+      <div class="ach" id="b-master">👑 Мастер</div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--red)" onclick="showPage('u1')"><div style="font-size:18px;margin-bottom:5px">🌍</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Section 1 · Comparative Advantage</div><div style="color:var(--mid);font-size:11px">31 слов · преимущества, протекционизм</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--acc)" onclick="showPage('u2')"><div style="font-size:18px;margin-bottom:5px">🤝</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Section 2 · Free &amp; Fair Trade</div><div style="color:var(--mid);font-size:11px">35 слов · сделки, барьеры, ВТО</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--mid)" onclick="showPage('u3')"><div style="font-size:18px;margin-bottom:5px">⚖️</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Section 3 · Economic Sanctions</div><div style="color:var(--mid);font-size:11px">44 слов · санкции и их последствия</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid #6e9eaf" onclick="showPage('search')"><div style="font-size:18px;margin-bottom:5px">🔎</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Словарь-поиск</div><div style="color:var(--mid);font-size:11px">Поиск по английскому и русскому</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--green)" onclick="showPage('tips')"><div style="font-size:18px;margin-bottom:5px">💡</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Ловушки перевода</div><div style="color:var(--mid);font-size:11px">believe · argue · according to · in accordance with</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--dark)" onclick="showPage('games')"><div style="font-size:18px;margin-bottom:5px">⚡</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Игровые тренажёры</div><div style="color:var(--mid);font-size:11px">Quiz · Speed · Boss · Memory · Collocation</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--acc)" onclick="showPage('recall')"><div style="font-size:18px;margin-bottom:5px">🧠</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Active Recall</div><div style="color:var(--mid);font-size:11px">Карточки + повтор слабых слов</div></div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--red)" onclick="showPage('exam')"><div style="font-size:18px;margin-bottom:5px">📝</div><div style="font-weight:700;font-size:13px;margin-bottom:2px;color:var(--dark)">Режим экзамена</div><div style="color:var(--mid);font-size:11px">20 вопросов · 10 минут</div></div>
+  </div>
+</div>
+<div class="page" id="page-u1">
+  <div class="section-title">🌍 Section 1 · Comparative Advantage</div>
+  <div class="section-sub">31 слов · Международная торговля. Сравнительное преимущество</div>
+  <div class="must-sec"><b style="color:var(--red)">📌 Подразделы</b><div style="font-size:11px;color:var(--mid);margin-top:3px">Core Concepts (абсолютное / сравнительное преимущество, издержки) · Trade Basics · Protectionism</div></div>
+  <div class="filters" id="filtersU1">
+    <div class="ft active" onclick="filterU('1','all',this)">Все</div>
+    <div class="ft" onclick="filterU('1','ca',this)">Core Concepts</div>
+    <div class="ft" onclick="filterU('1','tr',this)">Trade Basics</div>
+    <div class="ft" onclick="filterU('1','pr',this)">Protectionism</div>
+  </div>
+  <div class="card-grid" id="vocabU1"></div>
+  <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="startGame('quiz','1')">🎮 Quiz</button>
+    <button class="btn btn-outline" onclick="startGame('speed','1')">⚡ Speed</button>
+    <button class="btn btn-ghost" onclick="startGame('translate','1')">🌍 Translate</button>
+    <button class="btn btn-ghost" onclick="startGame('mem','1')">🃏 Memory</button>
+    <button class="btn btn-ghost" onclick="startGame('boss','1')">👹 Boss Fight</button>
+  </div>
+</div>
+<div class="page" id="page-u2">
+  <div class="section-title">🤝 Section 2 · Free Trade &amp; Fair Trade</div>
+  <div class="section-sub">35 слов · Свободная и справедливая торговля</div>
+  <div class="must-sec"><b style="color:var(--red)">📌 Подразделы</b><div style="font-size:11px;color:var(--mid);margin-top:3px">Free Trade &amp; Deals · Economy · Fair Trade · Barriers. 💡 Комментарий переводчика (believe / argue) — во вкладке «Ловушки»</div></div>
+  <div class="filters" id="filtersU2">
+    <div class="ft active" onclick="filterU('2','all',this)">Все</div>
+    <div class="ft" onclick="filterU('2','fr',this)">Free Trade &amp; Deals</div>
+    <div class="ft" onclick="filterU('2','ec',this)">Economy</div>
+    <div class="ft" onclick="filterU('2','ft',this)">Fair Trade</div>
+    <div class="ft" onclick="filterU('2','bar',this)">Barriers</div>
+  </div>
+  <div class="card-grid" id="vocabU2"></div>
+  <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="startGame('quiz','2')">🎮 Quiz</button>
+    <button class="btn btn-outline" onclick="startGame('speed','2')">⚡ Speed</button>
+    <button class="btn btn-ghost" onclick="startGame('translate','2')">🌍 Translate</button>
+    <button class="btn btn-ghost" onclick="startGame('col','2')">🧩 Collocations</button>
+    <button class="btn btn-ghost" onclick="startGame('syn','2')">🔄 Synonym</button>
+  </div>
+</div>
+<div class="page" id="page-u3">
+  <div class="section-title">⚖️ Section 3 · Economic Sanctions</div>
+  <div class="section-sub">44 слов · Экономические санкции</div>
+  <div class="must-sec"><b style="color:var(--red)">📌 Подразделы</b><div style="font-size:11px;color:var(--mid);margin-top:3px">Sanction Tools · Actors &amp; Law · Effects &amp; Ethics. 💡 Комментарий (according to / in accordance with) — во вкладке «Ловушки»</div></div>
+  <div class="filters" id="filtersU3">
+    <div class="ft active" onclick="filterU('3','all',this)">Все</div>
+    <div class="ft" onclick="filterU('3','st',this)">Sanction Tools</div>
+    <div class="ft" onclick="filterU('3','ac',this)">Actors &amp; Law</div>
+    <div class="ft" onclick="filterU('3','ef',this)">Effects &amp; Ethics</div>
+  </div>
+  <div class="card-grid" id="vocabU3"></div>
+  <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="startGame('quiz','3')">🎮 Quiz</button>
+    <button class="btn btn-outline" onclick="startGame('speed','3')">⚡ Speed</button>
+    <button class="btn btn-ghost" onclick="startGame('translate','3')">🌍 Translate</button>
+    <button class="btn btn-ghost" onclick="startGame('boss','3')">👹 Boss Fight</button>
+    <button class="btn btn-ghost" onclick="startGame('mem','3')">🃏 Memory</button>
+  </div>
+</div>
+<div class="page" id="page-search">
+  <div class="section-title">🔎 Словарь</div>
+  <div class="section-sub">Поиск по всем 110 словам · по-английски или по-русски</div>
+  <input class="exam-inp" id="sIn" placeholder="Начни вводить слово..." oninput="renderSearch()" autocomplete="off">
+  <div class="filters" style="margin-top:10px">
+    <div class="ft active" onclick="setSU('',this)">Все</div><div class="ft" onclick="setSU('1',this)">Section 1</div><div class="ft" onclick="setSU('2',this)">Section 2</div><div class="ft" onclick="setSU('3',this)">Section 3</div>
+  </div>
+  <div id="sRes"></div>
+</div>
+<div class="page" id="page-tips">
+  <div class="section-title">💡 Ловушки перевода</div>
+  <div class="section-sub">Комментарии переводчика из учебника · мини-тренажёр</div>
+  <div id="tipsStudy"></div>
+  <div class="section-title" style="font-size:20px;margin:18px 0 10px">🎯 Проверь себя</div>
+  <div id="tipsGame"></div>
+</div>
+<!-- GAMES -->
+<div class="page" id="page-games">
+  <div class="section-title">🎮 Игровые тренажёры</div>
+  <div class="section-sub">10 механик запоминания · Зарабатывай XP!</div>
+  <div id="gameMenu">
+    <div class="game-grid">
+      <div class="gt" onclick="startGame('quiz','all')"><div class="gt-icon">❓</div><div class="gt-name">Flash Quiz</div><div class="gt-desc">4 варианта</div><div class="gt-xp">+20 XP</div></div>
+      <div class="gt" onclick="startGame('speed','all')"><div class="gt-icon">⚡</div><div class="gt-name">Speed Challenge</div><div class="gt-desc">5 секунд!</div><div class="gt-xp">+25 XP</div></div>
+      <div class="gt" onclick="startGame('tf','all')"><div class="gt-icon">✅</div><div class="gt-name">True or False</div><div class="gt-desc">Правда/ложь</div><div class="gt-xp">+10 XP</div></div>
+      <div class="gt" onclick="startGame('fill','all')"><div class="gt-icon">📝</div><div class="gt-name">Fill the Gap</div><div class="gt-desc">Вставь слово</div><div class="gt-xp">+20 XP</div></div>
+      <div class="gt" onclick="startGame('translate','all')"><div class="gt-icon">🌍</div><div class="gt-name">Translation Sprint</div><div class="gt-desc">Ru → En</div><div class="gt-xp">+30 XP</div></div>
+      <div class="gt" onclick="startGame('boss','all')"><div class="gt-icon">👹</div><div class="gt-name">Boss Fight</div><div class="gt-desc">10 без ошибок!</div><div class="gt-xp">+50 XP</div></div>
+      <div class="gt" onclick="startGame('syn','all')"><div class="gt-icon">🔄</div><div class="gt-name">Synonym</div><div class="gt-desc">Найди синоним</div><div class="gt-xp">+20 XP</div></div>
+      <div class="gt" onclick="startGame('chain','all')"><div class="gt-icon">⛓</div><div class="gt-name">Memory Chain</div><div class="gt-desc">Серия!</div><div class="gt-xp">+35 XP</div></div>
+      <div class="gt" onclick="startGame('mem','all')"><div class="gt-icon">🃏</div><div class="gt-name">Memory Cards</div><div class="gt-desc">Найди пары</div><div class="gt-xp">+15 XP</div></div>
+      <div class="gt" onclick="startGame('col','all')"><div class="gt-icon">🧩</div><div class="gt-name">Collocation</div><div class="gt-desc">Собери фразу</div><div class="gt-xp">+20 XP</div></div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-ghost" onclick="startGame('quiz','1')">📗 Section 1</button>
+      <button class="btn btn-ghost" onclick="startGame('quiz','2')">📘 Section 2</button>
+      <button class="btn btn-ghost" onclick="startGame('quiz','3')">📙 Section 3</button>
+    </div>
+  </div>
+  <div id="gameArea" style="display:none"></div>
+</div>
+<!-- RECALL -->
+<div class="page" id="page-recall">
+  <div class="section-title">🧠 Active Recall</div>
+  <div class="section-sub">Самый эффективный метод долгосрочного запоминания</div>
+  <div class="filters" id="recFilters">
+    <div class="ft active" onclick="initRecall('e2r',this)">🇬🇧→🇷🇺</div>
+    <div class="ft" onclick="initRecall('r2e',this)">🇷🇺→🇬🇧</div>
+    <div class="ft" onclick="initRecall('1',this)">📗 Section 1</div>
+    <div class="ft" onclick="initRecall('2',this)">📘 Section 2</div>
+    <div class="ft" onclick="initRecall('3',this)">📙 Section 3</div>
+    <div class="ft" onclick="initRecall('w',this)">⚠ Слабые</div>
+  </div>
+  <div style="margin-top:16px">
+    <div class="recall-card" onclick="flipRecall()" id="rCard"><div class="recall-word" id="rWord">Нажми Старт</div><div class="recall-hint" id="rHint">↩ нажми чтобы перевернуть</div></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="recallStart()">▶ Старт</button>
+      <button class="btn btn-green" onclick="recallOK()">✓ Знаю (+5 XP)</button>
+      <button class="btn btn-ghost" onclick="recallNo()">✗ Не знаю</button>
+      <button class="btn btn-outline" onclick="recallNext()">→ Далее</button>
+    </div>
+    <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--mid)" id="rScore">Знаю: 0 | Не знаю: 0</div>
+  </div>
+</div>
+<!-- EXAM -->
+<div class="page" id="page-exam">
+  <div class="section-title">📝 Режим экзамена</div>
+  <div class="section-sub">Без подсказок · 10 минут · Авто-оценка</div>
+  <div class="exam-header">
+    <div><div style="font-size:10px;opacity:.5;text-transform:uppercase;letter-spacing:.8px">Mock Exam</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900">Business English</div></div>
+    <div style="text-align:center"><div style="font-size:10px;opacity:.5">Время</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600" id="eTimer">10:00</div></div>
+    <div style="text-align:right"><div style="font-size:10px;opacity:.5">Счёт</div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900" id="eScore">0/20</div></div>
+  </div>
+  <div id="examArea"><div style="text-align:center;padding:28px"><div style="font-size:36px;margin-bottom:10px">🎯</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:5px">Готов к экзамену?</div><div style="color:var(--mid);margin-bottom:16px;font-size:12px">20 вопросов · 10 минут · Все секции</div><button class="btn btn-primary" style="font-size:13px;padding:11px 28px" onclick="startExam()">Начать →</button></div></div>
+</div>
+
+
+<script>
+const VOCAB_ALL=[
+{id:"w1ca000",s:"ca",u:"1",e:"absolute advantage",r:"абсолютное преимущество",x:""},
+{id:"w1ca001",s:"ca",u:"1",e:"comparative advantage",r:"сравнительное преимущество",x:""},
+{id:"w1ca002",s:"ca",u:"1",e:"opportunity cost",r:"альтернативные издержки, издержки упущенной выгоды",x:"Упущенная выгода в результате выбора одного из альтернативных вариантов использования ресурсов и, тем самым, отказа от других возможностей"},
+{id:"w1ca003",s:"ca",u:"1",e:"cost of specializing",r:"стоимость специализации",x:""},
+{id:"w1ca004",s:"ca",u:"1",e:"specialization",r:"специализация",x:""},
+{id:"w1ca005",s:"ca",u:"1",e:"supply and demand",r:"предложение и спрос",x:""},
+{id:"w1ca006",s:"ca",u:"1",e:"capital-intensive labor",r:"капиталоёмкий труд",x:""},
+{id:"w1ca007",s:"ca",u:"1",e:"endowed with different assets",r:"наделённые различными активами",x:""},
+{id:"w1ca008",s:"ca",u:"1",e:"equal proportions",r:"равные доли",x:""},
+{id:"w1ca009",s:"ca",u:"1",e:"unambiguous gains",r:"однозначные, неоспоримые выгоды",x:""},
+{id:"w1tr010",s:"tr",u:"1",e:"abound",r:"иметься во множестве, в изобилии",x:""},
+{id:"w1tr011",s:"tr",u:"1",e:"access goods and services",r:"иметь (получить) доступ к товарам и услугам",x:""},
+{id:"w1tr012",s:"tr",u:"1",e:"at a low cost",r:"по низкой цене",x:""},
+{id:"w1tr013",s:"tr",u:"1",e:"competitive",r:"конкурентный",x:""},
+{id:"w1tr014",s:"tr",u:"1",e:"consumer goods",r:"потребительские товары",x:""},
+{id:"w1tr015",s:"tr",u:"1",e:"domestically",r:"внутри страны, на внутреннем рынке",x:""},
+{id:"w1tr016",s:"tr",u:"1",e:"expand their markets",r:"расширять свои рынки",x:""},
+{id:"w1tr017",s:"tr",u:"1",e:"in the long run",r:"в долгосрочной перспективе",x:""},
+{id:"w1tr018",s:"tr",u:"1",e:"in the short run",r:"в краткосрочной перспективе",x:""},
+{id:"w1tr019",s:"tr",u:"1",e:"international deal",r:"международное соглашение (сделка)",x:""},
+{id:"w1tr020",s:"tr",u:"1",e:"international trade",r:"международная торговля",x:""},
+{id:"w1tr021",s:"tr",u:"1",e:"narrow interests",r:"узкие интересы",x:""},
+{id:"w1tr022",s:"tr",u:"1",e:"outpace",r:"опережать, превосходить",x:""},
+{id:"w1tr023",s:"tr",u:"1",e:"trade deal",r:"торговое соглашение, торговая сделка",x:""},
+{id:"w1pr024",s:"pr",u:"1",e:"extra duties",r:"дополнительные пошлины",x:""},
+{id:"w1pr025",s:"pr",u:"1",e:"impose tariffs",r:"вводить тарифы",x:""},
+{id:"w1pr026",s:"pr",u:"1",e:"inefficiency",r:"несостоятельность, неумелость, недостаточная эффективность, некомпетентность",x:""},
+{id:"w1pr027",s:"pr",u:"1",e:"outright bans",r:"прямые запреты",x:""},
+{id:"w1pr028",s:"pr",u:"1",e:"protectionism",r:"протекционизм",x:""},
+{id:"w1pr029",s:"pr",u:"1",e:"protectionist tactics",r:"тактики протекционизма, протекционистские тактики",x:""},
+{id:"w1pr030",s:"pr",u:"1",e:"tax breaks",r:"налоговые льготы",x:""},
+{id:"w2fr031",s:"fr",u:"2",e:"anti-corruption provisions",r:"антикоррупционные меры",x:""},
+{id:"w2fr032",s:"fr",u:"2",e:"boost trade",r:"стимулировать торговлю",x:""},
+{id:"w2fr033",s:"fr",u:"2",e:"concessions",r:"уступки",x:""},
+{id:"w2fr034",s:"fr",u:"2",e:"cross-border commerce",r:"трансграничная торговля",x:""},
+{id:"w2fr035",s:"fr",u:"2",e:"eliminate tariffs",r:"отменять тарифы",x:""},
+{id:"w2fr036",s:"fr",u:"2",e:"enormously complicated deal",r:"невероятно сложная сделка",x:""},
+{id:"w2fr037",s:"fr",u:"2",e:"go into effect",r:"вступать в силу",x:""},
+{id:"w2fr038",s:"fr",u:"2",e:"hamper the benefits",r:"препятствовать получению выгоды",x:""},
+{id:"w2fr039",s:"fr",u:"2",e:"laissez-faire",r:"принцип невмешательства",x:"['leiseɪ 'feə; амер. 'leseɪ 'feər] Экономическая доктрина: государственное регулирование экономики и вмешательство должны быть минимальными"},
+{id:"w2fr040",s:"fr",u:"2",e:"North American Free Trade Agreement (NAFTA)",r:"Североамериканское соглашение о свободной торговле (НАФТА)",x:""},
+{id:"w2fr041",s:"fr",u:"2",e:"World Trade Organization (WTO)",r:"Всемирная торговая организация (ВТО)",x:""},
+{id:"w2fr042",s:"fr",u:"2",e:"on a global scale",r:"в мировом масштабе",x:""},
+{id:"w2fr043",s:"fr",u:"2",e:"rail against",r:"выступать против",x:""},
+{id:"w2fr044",s:"fr",u:"2",e:"spur a surge",r:"стимулировать всплеск",x:""},
+{id:"w2fr045",s:"fr",u:"2",e:"stagger",r:"колебаться",x:""},
+{id:"w2fr046",s:"fr",u:"2",e:"sticking point",r:"камень преткновения, спорный момент",x:""},
+{id:"w2ec047",s:"ec",u:"2",e:"developed nations",r:"развитые страны",x:""},
+{id:"w2ec048",s:"ec",u:"2",e:"developing countries / developing world",r:"развивающиеся страны",x:""},
+{id:"w2ec049",s:"ec",u:"2",e:"emerging market",r:"развивающийся рынок",x:""},
+{id:"w2ec050",s:"ec",u:"2",e:"modestly",r:"скромно",x:""},
+{id:"w2ec051",s:"ec",u:"2",e:"per-capita gross domestic product (GDP)",r:"валовой внутренний продукт (ВВП) на душу населения",x:""},
+{id:"w2ec052",s:"ec",u:"2",e:"pharmaceuticals",r:"фармацевтические продукты",x:""},
+{id:"w2ec053",s:"ec",u:"2",e:"sufficient quality of living",r:"достаточное качество (уровень) жизни",x:""},
+{id:"w2ec054",s:"ec",u:"2",e:"trade balance",r:"торговый баланс",x:""},
+{id:"w2ft055",s:"ft",u:"2",e:"Fair Trade",r:"справедливая торговля",x:""},
+{id:"w2ft056",s:"ft",u:"2",e:"Fair Trade International Standards Committee",r:"Комитет по стандартам справедливой торговли",x:""},
+{id:"w2ft057",s:"ft",u:"2",e:"fair trade price",r:"цены справедливой торговли",x:""},
+{id:"w2ft058",s:"ft",u:"2",e:"unethical",r:"неэтичный",x:""},
+{id:"w2ft059",s:"ft",u:"2",e:"local-content requirements",r:"требования к доле местных компонентов",x:"Законодательно установленные требования к международным компаниям производить или арендовать определённое количество товаров и услуг внутри страны"},
+{id:"w2bar060",s:"bar",u:"2",e:"non-tariff barriers",r:"нетарифные барьеры",x:""},
+{id:"w2bar061",s:"bar",u:"2",e:"quotas",r:"квоты",x:""},
+{id:"w2bar062",s:"bar",u:"2",e:"restrictions",r:"ограничения",x:""},
+{id:"w2bar063",s:"bar",u:"2",e:"subsidies",r:"субсидии",x:""},
+{id:"w2bar064",s:"bar",u:"2",e:"tariffs",r:"тарифы",x:""},
+{id:"w2bar065",s:"bar",u:"2",e:"trade barriers",r:"торговые барьеры",x:""},
+{id:"w3st066",s:"st",u:"3",e:"asset freeze and seizure",r:"заморозка и изъятие активов",x:""},
+{id:"w3st067",s:"st",u:"3",e:"embargo",r:"эмбарго",x:""},
+{id:"w3st068",s:"st",u:"3",e:"export licensing regimes",r:"режимы экспортного лицензирования",x:""},
+{id:"w3st069",s:"st",u:"3",e:"export restrictions",r:"ограничения на экспорт",x:""},
+{id:"w3st070",s:"st",u:"3",e:"import restrictions",r:"ограничения на импорт",x:""},
+{id:"w3st071",s:"st",u:"3",e:"licensing requirements",r:"требования к лицензированию",x:""},
+{id:"w3st072",s:"st",u:"3",e:"outright export and import bans",r:"прямые запреты на экспорт и импорт",x:""},
+{id:"w3st073",s:"st",u:"3",e:"penalties",r:"штрафы",x:""},
+{id:"w3st074",s:"st",u:"3",e:"sanctions toolbox",r:"набор санкционных инструментов",x:""},
+{id:"w3st075",s:"st",u:"3",e:"tariff",r:"тариф",x:""},
+{id:"w3st076",s:"st",u:"3",e:"capital control",r:"контроль над капиталом",x:""},
+{id:"w3st077",s:"st",u:"3",e:"export controls",r:"контроль экспорта",x:""},
+{id:"w3st078",s:"st",u:"3",e:"trade embargo",r:"торговое эмбарго",x:""},
+{id:"w3st079",s:"st",u:"3",e:"travel bans",r:"запреты на поездки",x:"В исходном списке стояло «торговые запреты» — похоже на ошибку распознавания; по смыслу travel bans = запреты на поездки"},
+{id:"w3st080",s:"st",u:"3",e:"travel restrictions",r:"ограничения на перемещения (поездки)",x:""},
+{id:"w3st081",s:"st",u:"3",e:"policy tool",r:"инструмент политики",x:""},
+{id:"w3st082",s:"st",u:"3",e:"legal restrictions",r:"юридические ограничения",x:""},
+{id:"w3st083",s:"st",u:"3",e:"non-tariff barriers (NTBs)",r:"нетарифные барьеры (НТБ)",x:""},
+{id:"w3st084",s:"st",u:"3",e:"third-party exports",r:"экспорт через третьи страны",x:""},
+{id:"w3ac085",s:"ac",u:"3",e:"major economic power",r:"крупнейшая экономика мира",x:""},
+{id:"w3ac086",s:"ac",u:"3",e:"multilateral",r:"многосторонний",x:""},
+{id:"w3ac087",s:"ac",u:"3",e:"unilateral",r:"односторонний",x:""},
+{id:"w3ac088",s:"ac",u:"3",e:"sanctioned country",r:"санкционированная (находящаяся под санкциями) страна",x:""},
+{id:"w3ac089",s:"ac",u:"3",e:"sanctioned economic activity",r:"экономическая деятельность, на которую наложены санкции",x:""},
+{id:"w3ac090",s:"ac",u:"3",e:"sanctioning jurisdictions / countries",r:"санкционирующие юрисдикции / страны",x:""},
+{id:"w3ac091",s:"ac",u:"3",e:"sanctioned jurisdiction",r:"санкционированная юрисдикция (государство)",x:""},
+{id:"w3ac092",s:"ac",u:"3",e:"targeted countries",r:"страны — объекты санкций",x:""},
+{id:"w3ac093",s:"ac",u:"3",e:"trade partners / trading partners",r:"торговые партнёры",x:""},
+{id:"w3ac094",s:"ac",u:"3",e:"subject to law enforcement",r:"субъект правоприменения",x:""},
+{id:"w3ac095",s:"ac",u:"3",e:"interdependence",r:"взаимозависимость",x:""},
+{id:"w3ac096",s:"ac",u:"3",e:"mobilize broad public support",r:"привлечь широкую общественную поддержку",x:""},
+{id:"w3ef097",s:"ef",u:"3",e:"change in behavior",r:"изменение поведения",x:""},
+{id:"w3ef098",s:"ef",u:"3",e:"civilians",r:"гражданские лица",x:""},
+{id:"w3ef099",s:"ef",u:"3",e:"domestic employment",r:"занятость внутри страны",x:""},
+{id:"w3ef100",s:"ef",u:"3",e:"hinder trade",r:"препятствовать торговле",x:""},
+{id:"w3ef101",s:"ef",u:"3",e:"international disputes",r:"международные споры",x:""},
+{id:"w3ef102",s:"ef",u:"3",e:"trade flow",r:"торговый поток",x:""},
+{id:"w3ef103",s:"ef",u:"3",e:"use of force",r:"применение силы",x:""},
+{id:"w3ef104",s:"ef",u:"3",e:"at their disposal",r:"в их распоряжении",x:""},
+{id:"w3ef105",s:"ef",u:"3",e:"disincentives",r:"препятствия, сдерживающие факторы",x:""},
+{id:"w3ef106",s:"ef",u:"3",e:"human rights abuses",r:"нарушения прав человека",x:""},
+{id:"w3ef107",s:"ef",u:"3",e:"humanitarian disaster",r:"гуманитарная катастрофа",x:""},
+{id:"w3ef108",s:"ef",u:"3",e:"insufficient costs",r:"недостаточно серьёзные издержки",x:""},
+{id:"w3ef109",s:"ef",u:"3",e:"vulnerable populations",r:"уязвимые слои населения",x:""}
+];
+const V1=VOCAB_ALL.filter(w=>w.u==="1");
+const V2=VOCAB_ALL.filter(w=>w.u==="2");
+const V3=VOCAB_ALL.filter(w=>w.u==="3");
+const ALLV=[...V1,...V2,...V3];
+const SEC={"ca": "Core Concepts", "tr": "Trade Basics", "pr": "Protectionism", "fr": "Free Trade & Deals", "ec": "Economy", "ft": "Fair Trade", "bar": "Barriers", "st": "Sanction Tools", "ac": "Actors & Law", "ef": "Effects & Ethics"};
+const COLLOCS=[{"p": "absolute advantage", "r": "абсолютное преимущество"}, {"p": "comparative advantage", "r": "сравнительное преимущество"}, {"p": "opportunity cost", "r": "альтернативные издержки, издержки упущенной выгоды"}, {"p": "supply and demand", "r": "предложение и спрос"}, {"p": "consumer goods", "r": "потребительские товары"}, {"p": "impose tariffs", "r": "вводить тарифы"}, {"p": "extra duties", "r": "дополнительные пошлины"}, {"p": "tax breaks", "r": "налоговые льготы"}, {"p": "outright bans", "r": "прямые запреты"}, {"p": "protectionist tactics", "r": "тактики протекционизма, протекционистские тактики"}, {"p": "boost trade", "r": "стимулировать торговлю"}, {"p": "cross-border commerce", "r": "трансграничная торговля"}, {"p": "eliminate tariffs", "r": "отменять тарифы"}, {"p": "go into effect", "r": "вступать в силу"}, {"p": "sticking point", "r": "камень преткновения, спорный момент"}, {"p": "emerging market", "r": "развивающийся рынок"}, {"p": "trade balance", "r": "торговый баланс"}, {"p": "fair trade price", "r": "цены справедливой торговли"}, {"p": "trade barriers", "r": "торговые барьеры"}, {"p": "asset freeze and seizure", "r": "заморозка и изъятие активов"}, {"p": "export controls", "r": "контроль экспорта"}, {"p": "travel restrictions", "r": "ограничения на перемещения (поездки)"}, {"p": "policy tool", "r": "инструмент политики"}, {"p": "trade embargo", "r": "торговое эмбарго"}, {"p": "human rights abuses", "r": "нарушения прав человека"}, {"p": "humanitarian disaster", "r": "гуманитарная катастрофа"}, {"p": "vulnerable populations", "r": "уязвимые слои населения"}, {"p": "change in behavior", "r": "изменение поведения"}, {"p": "use of force", "r": "применение силы"}, {"p": "hinder trade", "r": "препятствовать торговле"}, {"p": "trade flow", "r": "торговый поток"}, {"p": "capital control", "r": "контроль над капиталом"}];
+const SYNS=[{"w": "tariff", "s": "duty", "ws": ["quota", "subsidy", "embargo"]}, {"w": "embargo", "s": "trade ban", "ws": ["tax break", "concession", "quota"]}, {"w": "restrictions", "s": "limitations", "ws": ["benefits", "subsidies", "concessions"]}, {"w": "subsidies", "s": "state support", "ws": ["penalties", "tariffs", "quotas"]}, {"w": "concessions", "s": "compromises", "ws": ["restrictions", "bans", "penalties"]}, {"w": "penalties", "s": "fines", "ws": ["gains", "subsidies", "deals"]}, {"w": "outpace", "s": "surpass", "ws": ["hamper", "abound", "stagger"]}, {"w": "abound", "s": "be plentiful", "ws": ["hinder", "stagger", "lack"]}, {"w": "hinder", "s": "hamper", "ws": ["boost", "spur", "expand"]}, {"w": "spur", "s": "stimulate", "ws": ["hamper", "freeze", "impose"]}, {"w": "stagger", "s": "waver", "ws": ["abound", "spur", "boost"]}, {"w": "unilateral", "s": "one-sided", "ws": ["multilateral", "mutual", "global"]}, {"w": "unambiguous", "s": "clear", "ws": ["vague", "doubtful", "hidden"]}, {"w": "unethical", "s": "immoral", "ws": ["fair", "legal", "honest"]}, {"w": "modestly", "s": "moderately", "ws": ["hugely", "rapidly", "boldly"]}];
+const TIPS=[{"kw": "to believe", "ru": "считать, полагать (а не «верить»)", "explain": "В первую очередь to believe переводится как «считать», «полагать». «Верить» — только если речь о вере или доверии.", "ex": [{"en": "Economists believe that tariffs hurt consumers.", "ru": "Экономисты считают, что тарифы вредят потребителям."}]}, {"kw": "to argue", "ru": "утверждать, считать (а не «спорить»)", "explain": "To argue чаще переводится как «утверждать», «считать», чем «спорить».", "ex": [{"en": "Critics argue that free trade costs jobs.", "ru": "Критики утверждают, что свободная торговля стоит рабочих мест."}]}, {"kw": "according to", "ru": "по словам, по сообщениям, согласно сообщению, как сообщает…", "explain": "According to вводит источник информации: человека, организацию, отчёт.", "ex": [{"en": "According to the WTO, global trade slowed.", "ru": "По данным ВТО, мировая торговля замедлилась."}]}, {"kw": "in accordance with", "ru": "в соответствии с, согласно правилам, законодательству, пунктам соглашения", "explain": "In accordance with — про соблюдение правил, законов, условий договора, а не про источник информации.", "ex": [{"en": "Goods were exported in accordance with licensing requirements.", "ru": "Товары были экспортированы в соответствии с требованиями лицензирования."}]}];
+const TQ=[{"q": "Many experts <b>believe</b> that sanctions rarely change behavior.", "o": ["считают", "верят", "спорят", "доказывают"], "w": "believe → считать, полагать."}, {"q": "Critics <b>argue</b> that subsidies distort markets.", "o": ["утверждают", "спорят", "ссорятся", "отрицают"], "w": "argue → утверждать, считать."}, {"q": "<b>According to</b> the ministry, exports fell by 5%.", "o": ["По данным министерства", "В соответствии с министерством", "Согласно закону министерства", "Благодаря министерству"], "w": "according to → источник информации."}, {"q": "Companies must act <b>in accordance with</b> the law.", "o": ["в соответствии с законом", "по словам закона", "как сообщает закон", "вопреки закону"], "w": "in accordance with → в соответствии с правилами, законом."}, {"q": "He <b>argued</b> that tariffs protect domestic jobs.", "o": ["утверждал", "спорил", "возражал", "верил"], "w": "argued здесь — утверждал."}, {"q": "The deal was signed <b>in accordance with</b> WTO rules.", "o": ["в соответствии с правилами ВТО", "по сообщению ВТО", "согласно мнению ВТО", "вопреки правилам ВТО"], "w": "Правила → in accordance with."}];
+
+// STATE
+const LEVELS=[
+{min:0,max:200,name:'Newcomer'},{min:200,max:500,name:'Explorer'},
+{min:500,max:1000,name:'Learner'},{min:1000,max:2000,name:'Specialist'},
+{min:2000,max:3500,name:'Translator'},{min:3500,max:5500,name:'Expert'},
+{min:5500,max:8000,name:'Master'},{min:8000,max:12000,name:'Grand Master'},
+{min:12000,max:99999,name:'Exam Slayer'},
+];
+let S={weak:{},xp:0,games:0,streak:1,flipped:new Set(),
+recMode:'e2r',recWords:[],recIdx:0,recFlipped:false,recOK:0,recNo:0,
+curGame:'quiz',gUnit:'all',gWords:[],gQ:0,gScore:0,
+examQ:0,examScore:0,conTab:'study'};
+
+function save(){try{const o={...S,flipped:[...S.flipped]};localStorage.setItem('trade_prep_sitora_v1',JSON.stringify(o));}catch(e){}}
+function load(){try{const d=localStorage.getItem('trade_prep_sitora_v1');if(d){const o=JSON.parse(d);S={...S,...o,flipped:new Set(o.flipped||[])};}}catch(e){}}
+function getLevel(xp){for(let i=LEVELS.length-1;i>=0;i--)if(xp>=LEVELS[i].min)return{num:i+1,...LEVELS[i]};return{num:1,...LEVELS[0]};}
+function addXP(n){S.xp+=n;updateDash();save();}
+function g(id){return document.getElementById(id);}
+function updateDash(){
+  const lv=getLevel(S.xp);
+  const els={sW:S.flipped.size,sXP:S.xp,sG:S.games,sL:S.streak,sWk:Object.keys(S.weak||{}).length,lvN:lv.num,lvName:lv.name,xpCur:S.xp,xpNx:lv.max};
+  for(const[k,v] of Object.entries(els)){const el=g(k);if(el)el.textContent=v;}
+  const pct=Math.min(100,((S.xp-lv.min)/(lv.max-lv.min))*100);
+  const xf=g('xpFill');if(xf)xf.style.width=pct+'%';
+  if(S.flipped.size>=10)g('b-10')?.classList.add('earned');
+  if(S.flipped.size>=30)g('b-50')?.classList.add('earned');
+  if(S.flipped.size>=60)g('b-100')?.classList.add('earned');
+  if(S.flipped.size>=ALLV.length)g('b-200')?.classList.add('earned');
+  if(S.games>=1)g('b-game')?.classList.add('earned');
+  if(lv.num>=5)g('b-master')?.classList.add('earned');
+}
+
+function showPage(p){setTimeout(()=>{if(p==='search')renderSearch();if(p==='tips')renderTips();},0);
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+  const pg=g('page-'+p);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{if(t.getAttribute('onclick')?.includes("'"+p+"'"))t.classList.add('active');});
+  if(p==='games'){g('gameMenu').style.display='';g('gameArea').style.display='none';}
+  if(p==='recall')initRecall('e2r',g('recFilters')?.querySelector('.ft'));
+}
+
+// VOCAB RENDER
+function buildCard(w){
+  const fl=S.flipped.has(w.id);
+  return `<div class="vc${fl?' flipped':''}" id="vc-${w.id}" onclick="flipCard('${w.id}')">
+    <div class="badge-sec">${SEC[w.s]||w.s}</div>
+    <div class="badge-flip">✓</div>
+    <div class="vc-eng">${w.e}</div>
+    <div class="vc-phon" style="display:${fl?'none':'block'}">↩ нажми для перевода</div>
+    <div class="vc-trans">${w.r}</div>${w.x?`<div class="vc-ex">${w.x}</div>`:''}
+  </div>`;
+}
+function flipCard(id){
+  const el=g('vc-'+id);if(!el)return;
+  el.classList.toggle('flipped');
+  if(!S.flipped.has(id)){S.flipped.add(id);addXP(2);}
+}
+function renderUnit(unit,containerId,filter){
+  const map={'1':V1,'2':V2,'3':V3};
+  let words=map[unit]||[];
+  if(filter&&filter!=='all')words=words.filter(w=>w.s===filter);
+  const c=g(containerId);
+  if(c)c.innerHTML=words.length?words.map(buildCard).join(''):`<div style="color:var(--mid);font-size:12px;padding:20px">Нет слов в этой секции</div>`;
+}
+function filterU(unit,sec,el){
+  document.querySelectorAll('#filtersU'+unit+' .ft').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderUnit(unit,'vocabU'+unit,sec);
+}
+function initUnits(){renderUnit('1','vocabU1');renderUnit('2','vocabU2');renderUnit('3','vocabU3');}
+
+// GAMES
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function getW(u){if(u==='1')return V1;if(u==='2')return V2;if(u==='3')return V3;return ALLV;}
+function startGame(type,unit){
+  S.curGame=type;S.gUnit=unit;S.games++;updateDash();save();
+  showPage('games');g('gameMenu').style.display='none';g('gameArea').style.display='block';
+  // filter words with non-empty translations
+  const pool=shuf(getW(unit).filter(w=>w.r&&w.r.length>1));
+  const words=pool.slice(0,type==='boss'?10:12);
+  S.gWords=words;S.gQ=0;S.gScore=0;
+  const a=g('gameArea');
+  if(['quiz','boss'].includes(type))renderQuiz(a,words);
+  else if(type==='speed')renderSpeed(a,words);
+  else if(type==='tf')renderTF(a,words);
+  else if(type==='fill')renderFill(a,words);
+  else if(type==='translate')renderTrans(a,words);
+  else if(type==='syn')renderSyn(a);
+  else if(type==='chain')renderChain(a,words);
+  else if(type==='mem')renderMem(a,words.slice(0,6));
+  else if(type==='col')renderCol(a);
+  else renderQuiz(a,words);
+}
+function backMenu(){g('gameMenu').style.display='';g('gameArea').style.display='none';}
+
+function menuBtn(){return `<button class="btn btn-ghost" style="padding:3px 9px;font-size:10px" onclick="backMenu()">← Меню</button>`;}
+
+function renderQuiz(a,words){
+  const w=words[S.gQ];if(!w||S.gQ>=words.length){endGame(a,words.length);return;}
+  const xpr=S.curGame==='boss'?5:2;
+  const wrong=shuf(ALLV.filter(x=>x.id!==w.id&&x.r.length>1)).slice(0,3);
+  const opts=shuf([w,...wrong]);
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div class="g-score">⭐ ${S.gScore}/${words.length}</div>${menuBtn()}</div>
+    <div class="gpbar"><div class="gpfill" style="width:${(S.gQ/words.length)*100}%"></div></div>
+    <div style="font-size:10px;color:var(--mid);margin-bottom:3px">${S.gQ+1}/${words.length} · ${SEC[w.s]||w.s}</div>
+    <div class="game-word">${w.e}</div>
+    <div class="game-opts">${opts.map(o=>`<div class="go" onclick="chkQ('${w.id}','${o.id}',this,${xpr})">${o.r}</div>`).join('')}</div>
+  </div>`;
+}
+window.chkQ=function(cid,oid,el,xp){
+  document.querySelectorAll('.go').forEach(o=>o.onclick=null);
+  if(oid===cid){el.classList.add('correct');S.gScore++;addXP(xp);}
+  else{el.classList.add('wrong');S.weak[cid]=1;save();document.querySelectorAll('.go').forEach(o=>{if(S.gWords.find(w=>w.id===cid)?.r===o.textContent)o.classList.add('correct');});}
+  setTimeout(()=>{S.gQ++;renderQuiz(g('gameArea'),S.gWords);},700);
+};
+
+let spTmr;
+function renderSpeed(a,words){
+  let t=5;const w=words[S.gQ];if(!w||S.gQ>=words.length){endGame(a,words.length);return;}
+  const wrong=shuf(ALLV.filter(x=>x.id!==w.id&&x.r.length>1)).slice(0,3);
+  const opts=shuf([w,...wrong]);
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gScore}</div>${menuBtn()}</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--red);margin-bottom:7px" id="spCl">⚡ ${t}s</div>
+    <div class="game-word">${w.e}</div>
+    <div class="game-opts">${opts.map(o=>`<div class="go" onclick="clearInterval(spTmr);chkSp('${w.id}','${o.id}',this)">${o.r}</div>`).join('')}</div>
+  </div>`;
+  clearInterval(spTmr);
+  spTmr=setInterval(()=>{t--;const cl=g('spCl');if(cl)cl.textContent='⚡ '+t+'s';if(t<=0){clearInterval(spTmr);S.gQ++;renderSpeed(g('gameArea'),S.gWords);}},1000);
+}
+window.chkSp=function(cid,oid,el){
+  document.querySelectorAll('.go').forEach(o=>o.onclick=null);
+  if(oid===cid){el.classList.add('correct');S.gScore++;addXP(3);}else{el.classList.add('wrong');S.weak[cid]=1;save();}
+  setTimeout(()=>{S.gQ++;renderSpeed(g('gameArea'),S.gWords);},700);
+};
+
+function renderTF(a,words){
+  const w=words[S.gQ];if(!w||S.gQ>=words.length){endGame(a,words.length);return;}
+  const isT=Math.random()>.5;
+  const shown=isT?w.r:shuf(ALLV.filter(x=>x.id!==w.id&&x.r.length>1))[0]?.r||'unknown';
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gScore}</div>${menuBtn()}</div>
+    <div class="gpbar"><div class="gpfill" style="width:${(S.gQ/words.length)*100}%"></div></div>
+    <div class="game-word" style="font-size:20px">${w.e}</div>
+    <div style="font-size:15px;font-weight:600;color:var(--red);margin:11px 0;padding:10px;background:var(--bg);border-radius:8px">"${shown}"</div>
+    <div style="display:flex;gap:11px;justify-content:center">
+      <button class="btn btn-green" style="font-size:13px;padding:10px 22px" onclick="chkTF(${isT},true)">✓ TRUE</button>
+      <button class="btn" style="background:var(--red);color:white;font-size:13px;padding:10px 22px" onclick="chkTF(${isT},false)">✗ FALSE</button>
+    </div>
+  </div>`;
+}
+window.chkTF=function(it,ans){
+  if(it===ans){S.gScore++;addXP(2);showPopup('✅','Правильно!','+2 XP');}
+  else showPopup('❌','Неправильно!','');
+  setTimeout(()=>{S.gQ++;renderTF(g('gameArea'),S.gWords);},700);
+};
+
+function renderFill(a,words){
+  const w=words[S.gQ];if(!w||S.gQ>=words.length){endGame(a,words.length);return;}
+  const first=w.e.split(' ')[0].replace(/[()\/]/g,'');
+  const wid=w.id;
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gScore}</div>${menuBtn()}</div>
+    <div style="font-size:10px;color:var(--mid);margin-bottom:3px">Вставь пропуск (${S.gQ+1}/${words.length}):</div>
+    <div style="font-size:13px;color:var(--mid);margin:12px 0;padding:10px;background:var(--bg);border-radius:8px;line-height:1.7">🇷🇺 ${w.r}</div>
+    <div style="font-size:11px;color:var(--mid);margin-bottom:7px">Первое слово: <b style="color:var(--dark)">${first.charAt(0)}${'_'.repeat(Math.max(1,first.length-1))}</b></div>
+    <input class="exam-inp" id="fillIn" type="text" placeholder="Введи английское слово/фразу...">
+    <div style="display:flex;gap:7px;margin-top:8px">
+      <button class="btn btn-primary" onclick="chkFill('${wid}')">Проверить</button>
+    </div>
+    <div id="fillR" style="margin-top:6px"></div>
+  </div>`;
+  setTimeout(()=>{const i=g('fillIn');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter')chkFill(wid);};}},50);
+}
+window.chkFill=function(id){
+  const w=S.gWords.find(x=>x.id===id);if(!w)return;
+  const given=(g('fillIn')?.value||'').trim().toLowerCase();
+  const cor=w.e.toLowerCase();
+  const ok=cor.includes(given.split(' ')[0])||given.split(' ').some(gi=>gi.length>2&&cor.includes(gi));
+  if(ok){S.gScore++;addXP(5);g('fillR').innerHTML='<span class="r-ok">✓ +5 XP · '+w.e+'</span>';setTimeout(()=>{S.gQ++;renderFill(g('gameArea'),S.gWords);},800);}
+  else{S.weak[id]=1;save();g('fillR').innerHTML=`<span class="r-no">✗ ${w.e}</span>`;setTimeout(()=>{S.gQ++;renderFill(g('gameArea'),S.gWords);},1400);}
+};
+
+function renderTrans(a,words){
+  const w=words[S.gQ];if(!w||S.gQ>=words.length){endGame(a,words.length);return;}
+  const wid=w.id;
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gScore}</div>${menuBtn()}</div>
+    <div style="font-size:10px;color:var(--mid);margin-bottom:3px">Ru → En (${S.gQ+1}/${words.length}):</div>
+    <div class="game-word" style="font-size:20px">🇷🇺 ${w.r}</div>
+    <input class="exam-inp" id="trIn" type="text" placeholder="Английский вариант...">
+    <div style="display:flex;gap:7px;margin-top:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="chkTr('${wid}')">Проверить</button>
+    </div>
+    <div id="trR" style="margin-top:6px"></div>
+  </div>`;
+  setTimeout(()=>{const i=g('trIn');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter')chkTr(wid);};}},50);
+}
+window.chkTr=function(id){
+  const w=S.gWords.find(x=>x.id===id);if(!w)return;
+  const given=(g('trIn')?.value||'').trim().toLowerCase();
+  const cor=w.e.toLowerCase();
+  const ok=cor.includes(given.split(' ')[0])||given.split(' ').some(gi=>gi.length>2&&cor.includes(gi));
+  if(ok){S.gScore++;addXP(8);g('trR').innerHTML='<span class="r-ok">✓ +8 XP · '+w.e+'</span>';setTimeout(()=>{S.gQ++;renderTrans(g('gameArea'),S.gWords);},800);}
+  else{S.weak[id]=1;save();g('trR').innerHTML=`<span class="r-no">✗ ${w.e}</span>`;setTimeout(()=>{S.gQ++;renderTrans(g('gameArea'),S.gWords);},1400);}
+};
+
+function renderSyn(a){
+  const q=SYNS[S.gQ%SYNS.length];if(S.gQ>=SYNS.length){endGame(a,SYNS.length);return;}
+  const opts=shuf([q.s,...q.ws.slice(0,3)]);
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gScore}/${SYNS.length}</div>${menuBtn()}</div>
+    <div style="font-size:10px;color:var(--mid);margin-bottom:3px">Найди синоним (${S.gQ+1}/${SYNS.length}):</div>
+    <div class="game-word">${q.w}</div>
+    <div class="game-opts">${opts.map(o=>`<div class="go" onclick="chkSyn('${q.s.replace(/'/g,"\\'")}','${o.replace(/'/g,"\\'")}',this)">${o}</div>`).join('')}</div>
+  </div>`;
+}
+window.chkSyn=function(cor,cho,el){
+  document.querySelectorAll('.go').forEach(o=>o.onclick=null);
+  if(cho===cor){el.classList.add('correct');S.gScore++;addXP(3);}
+  else{el.classList.add('wrong');document.querySelectorAll('.go').forEach(o=>{if(o.textContent===cor)o.classList.add('correct');});}
+  setTimeout(()=>{S.gQ++;renderSyn(g('gameArea'));},800);
+};
+
+function renderChain(a,words){
+  let streak=0,qi=0;
+  function next(){
+    const w=words[qi%words.length];
+    const wrong=shuf(ALLV.filter(x=>x.id!==w.id&&x.r.length>1)).slice(0,3);
+    const opts=shuf([w,...wrong]);
+    a.innerHTML=`<div class="game-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⛓ ${streak}</div>${menuBtn()}</div>
+      <div style="font-size:10px;color:var(--mid)">Один промах = конец!</div>
+      <div class="game-word">${w.e}</div>
+      <div class="game-opts">${opts.map(o=>`<div class="go" onclick="chkCh('${w.id}','${o.id}',this)">${o.r}</div>`).join('')}</div>
+    </div>`;
+    window._cn=()=>{qi++;next();};
+  }
+  window.chkCh=function(cid,oid,el){
+    document.querySelectorAll('.go').forEach(o=>o.onclick=null);
+    if(oid===cid){el.classList.add('correct');streak++;addXP(5);setTimeout(window._cn,600);}
+    else{el.classList.add('wrong');addXP(streak*2);a.innerHTML=`<div class="game-card" style="text-align:center"><div style="font-size:36px">💔</div><div class="game-word">Серия: ${streak}</div><div style="color:var(--mid);margin-bottom:12px">+${streak*2} XP заработано</div><button class="btn btn-primary" onclick="renderChain(g('gameArea'),S.gWords)">Снова</button> <button class="btn btn-ghost" onclick="backMenu()">← Меню</button></div>`;}
+  };
+  next();
+}
+
+function renderMem(a,words){
+  const tiles=shuf([...words.map(w=>({id:w.id,txt:w.e,t:'e'})),...words.map(w=>({id:w.id,txt:w.r,t:'r'}))]);
+  let sel=[],mat=new Set(),att=0;
+  function render(){
+    a.innerHTML=`<div class="game-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div class="g-score">✓ ${mat.size/2}/${words.length}</div>${menuBtn()}</div>
+      <div style="font-size:10px;color:var(--mid);margin-bottom:7px">Попытки: ${att}</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+        ${tiles.map((t,i)=>{const done=mat.has(t.id+t.t);const picked=sel.some(s=>s.i===i);return`<div style="padding:6px 3px;border-radius:6px;cursor:pointer;text-align:center;font-size:9px;font-weight:600;min-height:40px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:${done?'var(--green)':picked?'var(--red)':'var(--bg3)'};color:${done||picked?'white':'var(--dark)'};border:1px solid ${done||picked?'transparent':'var(--bg4)'}" onclick="memCl(${i})">${done||picked?t.txt:'?'}</div>`;}).join('')}
+      </div>
+    </div>`;
+    if(mat.size>=tiles.length)setTimeout(()=>{addXP(20);endGame(a,words.length);},500);
+  }
+  window.memCl=function(i){
+    const t=tiles[i];if(sel.some(s=>s.i===i)||mat.has(t.id+t.t))return;
+    sel.push({i,t});
+    if(sel.length===2){att++;if(sel[0].t.id===sel[1].t.id&&sel[0].t.t!==sel[1].t.t){mat.add(sel[0].t.id+sel[0].t.t);mat.add(sel[1].t.id+sel[1].t.t);addXP(3);}sel=[];}
+    render();
+  };
+  render();
+}
+
+function renderCol(a){
+  const q=COLLOCS[S.gQ%COLLOCS.length];if(S.gQ>=COLLOCS.length){endGame(a,COLLOCS.length);return;}
+  const parts=q.p.split(' ');const mid=Math.ceil(parts.length/2);
+  const f=parts.slice(0,mid).join(' ');const s2=parts.slice(mid).join(' ');
+  const wrong=shuf(COLLOCS.filter(x=>x.p!==q.p)).slice(0,3).map(x=>x.p.split(' ').slice(Math.ceil(x.p.split(' ').length/2)).join(' '));
+  const opts=shuf([s2,...wrong]);
+  const esc=s=>s.replace(/'/g,"\\'");
+  a.innerHTML=`<div class="game-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div class="g-score">⭐ ${S.gQ+1}/${COLLOCS.length}</div>${menuBtn()}</div>
+    <div style="font-size:10px;color:var(--mid);margin-bottom:3px">Закончи выражение:</div>
+    <div class="game-word" style="font-size:18px">"${f} ___"</div>
+    <div style="font-size:11px;color:var(--mid);margin-bottom:9px">🇷🇺 ${q.r}</div>
+    <div class="game-opts">${opts.map(o=>`<div class="go" onclick="chkCol('${esc(s2)}','${esc(o)}',this)">${o}</div>`).join('')}</div>
+  </div>`;
+}
+window.chkCol=function(cor,cho,el){
+  document.querySelectorAll('.go').forEach(o=>o.onclick=null);
+  if(cho===cor){el.classList.add('correct');S.gScore++;addXP(3);}
+  else{el.classList.add('wrong');document.querySelectorAll('.go').forEach(o=>{if(o.textContent.trim()===cor)o.classList.add('correct');});}
+  setTimeout(()=>{S.gQ++;renderCol(g('gameArea'));},800);
+};
+
+function endGame(a,total){
+  const p=total>0?Math.round((S.gScore/total)*100):0;const xp=S.gScore*2+(S.curGame==='boss'?20:0);
+  addXP(xp);
+  a.innerHTML=`<div class="game-card">
+    <div style="font-size:44px;margin-bottom:10px">${p>=80?'🏆':p>=60?'🌟':'📚'}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;margin-bottom:4px">${p>=80?'Отлично!':p>=60?'Хорошо!':'Тренируйся!'}</div>
+    <div style="color:var(--mid);margin-bottom:10px">${S.gScore} из ${total} · ${p}%</div>
+    <div style="background:rgba(140,71,46,.1);border-radius:8px;padding:10px;margin-bottom:14px;color:var(--red);font-weight:700;font-size:16px">+${xp} XP 🎉</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startGame(S.curGame,S.gUnit)">🔄 Ещё раз</button>
+      <button class="btn btn-outline" onclick="backMenu()">← Игры</button>
+    </div>
+  </div>`;
+}
+
+// RECALL
+function initRecall(mode,el){
+  if(el){document.querySelectorAll('#recFilters .ft').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  S.recMode=mode;
+  const map={'1':V1,'2':V2,'3':V3,'w':ALLV.filter(w=>S.weak[w.id])};
+  S.recWords=map[mode]&&map[mode].length?shuf(map[mode]):shuf(ALLV);
+  S.recIdx=0;S.recFlipped=false;S.recOK=0;S.recNo=0;
+  showRecallCard();
+}
+function recallStart(){initRecall(S.recMode,null);}
+function showRecallCard(){
+  const w=S.recWords[S.recIdx%S.recWords.length];if(!w)return;
+  S.recFlipped=false;
+  const rc=g('rCard');if(rc)rc.style.background='var(--dark)';
+  const rw=g('rWord');if(rw)rw.textContent=S.recMode==='r2e'?w.r:w.e;
+  const rh=g('rHint');if(rh)rh.textContent=S.recMode==='r2e'?'По-английски? →':'Как переводится? →';
+  const rs=g('rScore');if(rs)rs.textContent=`Знаю: ${S.recOK} | Не знаю: ${S.recNo} | ${S.recIdx+1}/${S.recWords.length}`;
+}
+function flipRecall(){
+  if(S.recFlipped)return;S.recFlipped=true;
+  const w=S.recWords[S.recIdx%S.recWords.length];if(!w)return;
+  const rc=g('rCard');if(rc)rc.style.background='#3a2a1a';
+  const rw=g('rWord');
+  if(rw)rw.textContent=S.recMode==='r2e'?'🇬🇧 '+w.e:'🇷🇺 '+w.r;
+  const rh=g('rHint');if(rh)rh.textContent=w.x||SEC[w.s]||w.s;
+}
+function recallOK(){const w=S.recWords[S.recIdx%S.recWords.length];if(w&&S.weak[w.id]){delete S.weak[w.id];save();}S.recOK++;addXP(5);recallNext();}
+function recallNo(){const w=S.recWords[S.recIdx%S.recWords.length];if(w){S.weak[w.id]=1;save();updateDash();}S.recNo++;recallNext();}
+function recallNext(){S.recIdx++;showRecallCard();}
+
+// EXAM
+let eTimer,eWords;
+function startExam(){
+  eWords=shuf(ALLV.filter(w=>w.r&&w.r.length>1)).slice(0,20);
+  S.examQ=0;S.examScore=0;let t=600;clearInterval(eTimer);
+  eTimer=setInterval(()=>{t--;const m=Math.floor(t/60),s=t%60;const el=g('eTimer');if(el)el.textContent=`${m}:${s.toString().padStart(2,'0')}`;if(t<=0){clearInterval(eTimer);finExam();}},1000);
+  renderEQ();
+}
+function renderEQ(){
+  const w=eWords[S.examQ];const es=g('eScore');if(es)es.textContent=`${S.examScore}/20`;
+  if(!w||S.examQ>=eWords.length){clearInterval(eTimer);finExam();return;}
+  const types=['r2e','e2r','tf'];const tp=types[S.examQ%3];
+  let q='',instr='';
+  const wid=w.id;
+  if(tp==='r2e'){q=w.r;instr='🇷🇺 Переведи на английский:';}
+  else if(tp==='e2r'){q=w.e;instr='🇬🇧 Переведи на русский:';}
+  else{
+    // true/false
+    const isT=Math.random()>.5;
+    const shown=isT?w.r:shuf(ALLV.filter(x=>x.id!==w.id))[0]?.r||'unknown';
+    g('examArea').innerHTML=`<div class="card" style="max-width:560px;margin:0 auto">
+      <div style="font-size:10px;color:var(--mid);margin-bottom:7px">${S.examQ+1}/20 · True or False</div>
+      <div style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px;padding:10px;background:var(--bg);border-radius:8px">${w.e}</div>
+      <div style="font-size:14px;font-weight:600;color:var(--red);margin:10px 0;padding:8px;background:rgba(140,71,46,.08);border-radius:7px">"${shown}"</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-green" onclick="subTF(${isT},true,'${wid}')">✓ TRUE</button>
+        <button class="btn" style="background:var(--red);color:white" onclick="subTF(${isT},false,'${wid}')">✗ FALSE</button>
+      </div>
+    </div>`;
+    return;
+  }
+  g('examArea').innerHTML=`<div class="card" style="max-width:560px;margin:0 auto">
+    <div style="font-size:10px;color:var(--mid);margin-bottom:7px">${S.examQ+1}/20</div>
+    <div style="font-size:11px;color:var(--acc);margin-bottom:4px">${instr}</div>
+    <div style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px;padding:10px;background:var(--bg);border-radius:8px">${q}</div>
+    <input class="exam-inp" id="eIn" type="text" placeholder="Введи ответ..." autocomplete="off">
+    <div style="display:flex;gap:6px;margin-top:11px">
+      <button class="btn btn-primary" style="flex:1" onclick="subEAns('${wid}','${tp}')">→ Ответить</button>
+      <button class="btn btn-ghost" onclick="subEAns('${wid}','${tp}',true)">Пропустить</button>
+    </div>
+  </div>`;
+  const inp=g('eIn');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')subEAns(wid,tp);};}
+}
+window.subTF=function(it,ans,wid){
+  if(it===ans)S.examScore++;S.examQ++;
+  g('eScore').textContent=`${S.examScore}/20`;renderEQ();
+};
+window.subEAns=function(id,tp,skip=false){
+  const w=ALLV.find(x=>x.id===id);if(!w)return;
+  const given=skip?'':(g('eIn')?.value||'').trim().toLowerCase();
+  let ok=false;
+  if(!skip){
+    const cor=tp==='r2e'?w.e.toLowerCase():w.r.toLowerCase();
+    ok=cor.includes(given.split(' ')[0])||given.split(' ').some(gi=>gi.length>2&&cor.includes(gi));
+  }
+  if(ok)S.examScore++;S.examQ++;
+  g('eScore').textContent=`${S.examScore}/20`;renderEQ();
+};
+function finExam(){
+  const p=Math.round((S.examScore/20)*100);const gr=p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F';
+  addXP(S.examScore*5);g('b-exam')?.classList.add('earned');
+  g('examArea').innerHTML=`<div class="card" style="max-width:560px;margin:0 auto;text-align:center">
+    <div style="font-size:44px;margin-bottom:9px">${p>=80?'🏆':p>=60?'📚':'💪'}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--red)">Оценка: ${gr}</div>
+    <div style="font-size:15px;color:var(--dark);margin:6px 0">${S.examScore} / 20 · ${p}%</div>
+    <div style="background:rgba(140,71,46,.1);border-radius:8px;padding:10px;margin:12px 0;color:var(--red);font-weight:700">+${S.examScore*5} XP</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startExam()">🔄 Ещё раз</button>
+      <button class="btn btn-ghost" onclick="showPage('dash')">← Главная</button>
+    </div>
+  </div>`;
+}
+
+function showPopup(ic,ti,sub){
+  g('popupContent').innerHTML=`<div style="font-size:34px;margin-bottom:7px">${ic}</div><div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:4px;color:var(--dark)">${ti}</div><div style="color:var(--red);font-size:13px;font-weight:700">${sub}</div><button class="btn btn-primary" style="margin-top:11px" onclick="closePopup()">OK</button>`;
+  g('popup').classList.add('show');g('povl').classList.add('show');
+  setTimeout(closePopup,2000);
+}
+function closePopup(){g('popup').classList.remove('show');g('povl').classList.remove('show');}
+
+
+// SEARCH
+let sU='';
+function setSU(u,el){sU=u;document.querySelectorAll('#page-search .ft').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');renderSearch();}
+function renderSearch(){
+  const q=(g('sIn')?.value||'').trim().toLowerCase();
+  const list=VOCAB_ALL.filter(w=>(!sU||w.u===sU)&&(!q||w.e.toLowerCase().includes(q)||w.r.toLowerCase().includes(q)));
+  const c=g('sRes');if(!c)return;
+  c.innerHTML=(list.length?`<div style="font-size:11px;color:#BBA9E3;margin:8px 0">Найдено: ${list.length}</div>`:'')+(list.map(w=>`<div class="card sr"><b>${w.e}</b><span>${w.r}</span><i>${SEC[w.s]||w.s}${w.x?' · '+w.x:''}</i></div>`).join('')||'<div style="color:#BBA9E3;padding:20px">Ничего не найдено</div>');
+}
+// TIPS
+let tq=0,ts=0,tOrder=[],tDone=0;
+function renderTips(){
+  g('tipsStudy').innerHTML=TIPS.map(t=>`<div class="con-card"><div class="con-head" style="cursor:default"><div><div class="con-kw">${t.kw}</div><div class="con-ru">${t.ru}</div></div></div><div class="con-body open"><div class="con-explain">${t.explain}</div>${t.ex.map(e=>`<div class="con-ex"><div class="con-en">${e.en}</div><div class="con-ru2">${e.ru}</div></div>`).join('')}</div></div>`).join('');
+  if(!tOrder.length){tOrder=shuf(TQ);tq=0;ts=0;tDone=0;}
+  renderTQ();
+}
+function renderTQ(){
+  const a=g('tipsGame');if(!a)return;
+  if(tq>=tOrder.length){
+    if(!tDone){tDone=1;addXP(ts*3);}
+    a.innerHTML=`<div class="game-card"><div style="font-size:40px">${ts>=5?'🏆':'📚'}</div><div class="game-word">${ts} / ${tOrder.length}</div><div style="color:var(--red);font-weight:700;margin-bottom:10px">+${ts*3} XP</div><button class="btn btn-primary" onclick="tOrder=[];renderTips()">🔄 Ещё раз</button></div>`;return;
+  }
+  const q=tOrder[tq];
+  a.innerHTML=`<div class="game-card"><div class="g-score">⭐ ${ts}/${tOrder.length}</div><div style="font-size:10px;color:var(--mid);margin:8px 0">Как переводится выделенное? (${tq+1}/${tOrder.length})</div><div class="game-word" style="font-size:19px">${q.q}</div><div class="game-opts">${shuf(q.o).map(o=>`<div class="go" data-o="${o}" onclick="chkTQ(this)">${o}</div>`).join('')}</div><div id="tqWhy" style="font-size:11px;color:var(--mid)"></div></div>`;
+}
+function chkTQ(el){
+  const q=tOrder[tq];
+  document.querySelectorAll('#tipsGame .go').forEach(o=>{o.onclick=null;if(o.dataset.o===q.o[0])o.classList.add('correct');});
+  if(el.dataset.o===q.o[0])ts++;else el.classList.add('wrong');
+  g('tqWhy').textContent=q.w;
+  setTimeout(()=>{tq++;renderTQ();},1600);
+}
+
+function init(){load();S.weak=S.weak||{};
+  const td=new Date().toDateString();
+  if(S.last!==td){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=td;save();}
+  initUnits();updateDash();initRecall('e2r',null);}
+init();
+</script>
+</body>
+</html>
